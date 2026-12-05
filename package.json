@@ -1,0 +1,24 @@
+{
+  "name": "mat-tran-so-nhon-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cổng thông tin và quản trị nội dung Ủy ban MTTQ Việt Nam xã Nhơn Ái",
+  "type": "commonjs",
+  "scripts": {
+    "check": "node --check assets/site.js && node --check assets/admin.js && node --check assets/pdf-viewer.mjs && node --check cloudflare/worker.mjs && node --check scripts/prepare-cloudflare.js",
+    "cloudflare:prepare": "node scripts/prepare-cloudflare.js",
+    "cloudflare:dev": "npm run cloudflare:prepare && wrangler dev",
+    "cloudflare:migrate:local": "wrangler d1 migrations apply DB --local",
+    "cloudflare:migrate:remote": "wrangler d1 migrations apply DB --remote",
+    "cloudflare:deploy": "npm run cloudflare:prepare && wrangler deploy"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "wrangler": "^4.41.0"
+  }
+}

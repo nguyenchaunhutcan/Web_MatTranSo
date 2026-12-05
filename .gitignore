@@ -1,0 +1,38 @@
+# Cấu hình triển khai và thông tin xác thực
+/wrangler.json
+/wrangler.jsonc
+/wrangler.toml
+/wrangler.local.*
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Dữ liệu và bản sao lưu
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.dump
+*.sql.gz
+*.sql.zip
+*.bak
+backups/
+uploads/
+
+# Thư mục và tệp được sinh trong quá trình phát triển
+node_modules/
+dist/
+.wrangler/
+tmp/
+tools/
+*.log
+.DS_Store
+Thumbs.db

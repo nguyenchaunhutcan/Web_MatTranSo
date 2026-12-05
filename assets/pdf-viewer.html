@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#8f0b14">
+  <title>Xem tài liệu PDF</title>
+  <link rel="stylesheet" href="/assets/pdf-viewer.css">
+</head>
+<body>
+  <header class="viewer-toolbar">
+    <div class="viewer-title">
+      <strong>Xem tài liệu PDF</strong>
+      <span id="page-info">Đang mở tài liệu…</span>
+    </div>
+    <div class="viewer-actions" aria-label="Điều khiển tài liệu">
+      <button id="previous-page" type="button" aria-label="Trang trước">‹</button>
+      <button id="next-page" type="button" aria-label="Trang sau">›</button>
+      <button id="zoom-out" type="button" aria-label="Thu nhỏ">−</button>
+      <button id="zoom-in" type="button" aria-label="Phóng to">+</button>
+      <a id="download-file" href="#" download>Tải xuống</a>
+    </div>
+  </header>
+
+  <main id="page-stage" class="page-stage">
+    <p id="viewer-status" class="viewer-status">Đang tải tài liệu…</p>
+    <canvas id="pdf-page" hidden></canvas>
+  </main>
+
+  <script type="module" src="/assets/pdf-viewer.mjs"></script>
+</body>
+</html>

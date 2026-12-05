@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cổng thông tin Ủy ban MTTQ Việt Nam xã Nhơn Ái, thành phố Cần Thơ">
+  <title>Mặt trận số Nhơn Ái</title>
+  <link rel="icon" href="/assets/logo-mttq.png" type="image/png">
+  <link rel="stylesheet" href="/assets/site.css?v=20260923-6">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Đi đến nội dung chính</a>
+  <div class="topline"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#noi-dung" aria-label="Mặt trận số Nhơn Ái - Trang chủ">
+        <img src="/assets/logo-mttq.png" alt="Biểu trưng Mặt trận Tổ quốc Việt Nam" width="82" height="82">
+        <span class="brand-copy">
+          <small>ỦY BAN MTTQ VIỆT NAM XÃ NHƠN ÁI</small>
+          <strong>MẶT TRẬN SỐ NHƠN ÁI</strong>
+          <em>Kết nối cộng đồng – Đồng hành cùng Nhân dân</em>
+        </span>
+      </a>
+      <div class="header-tools">
+        <a class="feedback-btn" data-feedback href="#" target="_blank" rel="noopener">
+          <span aria-hidden="true">💬</span><span>Ý KIẾN – PHẢN ÁNH</span>
+        </a>
+        <button class="login-trigger" type="button" data-login-trigger>
+          <span aria-hidden="true">♙</span><span data-login-label>ĐĂNG NHẬP</span>
+        </button>
+      </div>
+      <a class="mobile-feedback-btn" data-feedback href="#" target="_blank" rel="noopener" aria-label="Ý kiến – Phản ánh"><span aria-hidden="true">💬</span><span>Phản ánh</span></a>
+      <button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+    </div>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <div class="container nav-inner">
+        <a class="active" href="#noi-dung">Trang chủ</a>
+        <a href="#thong-tin">Thông tin</a>
+        <a href="#lich-hoat-dong">Lịch làm việc</a>
+        <a href="#van-ban">Văn bản – Tài liệu</a>
+        <a href="#nhan-su">Nhân sự – Liên hệ</a>
+        <button class="nav-login-trigger" type="button" data-login-trigger><span>♙</span> <span data-login-label>Đăng nhập quản trị</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="noi-dung">
+    <section class="section news-section" id="thong-tin">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="kicker">Tin tức & sự kiện</span><h2>Thông tin mới nhất</h2></div>
+          <button id="show-all-posts" class="text-link" type="button">Xem tất cả <span>→</span></button>
+        </div>
+        <div class="category-tabs" role="tablist" aria-label="Lọc bài viết">
+          <button class="active" data-category="Tất cả">Tất cả</button>
+          <button data-category="Hoạt động">Hoạt động</button>
+          <button data-category="Tuyên truyền">Tuyên truyền</button>
+          <button data-category="An sinh xã hội">An sinh xã hội</button>
+          <button data-category="Thông báo">Thông báo</button>
+        </div>
+        <div id="posts-grid" class="posts-grid" aria-live="polite">
+          <div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule-section" id="lich-hoat-dong">
+      <div class="container schedule-layout">
+        <div class="schedule-copy">
+          <span class="kicker kicker-light">Lịch công tác</span>
+          <h2>Lịch làm việc</h2>
+          <p>Lịch làm việc của Ban Thường trực Ủy ban MTTQ Việt Nam xã Nhơn Ái.</p>
+          <button id="show-all-events" class="btn btn-outline" type="button">Xem toàn bộ lịch <span>→</span></button>
+        </div>
+        <div id="events-list" class="events-list"><div class="loading-line"></div><div class="loading-line"></div></div>
+      </div>
+    </section>
+
+    <section class="section documents-section" id="van-ban">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="kicker">Thư viện điện tử</span><h2>Văn bản – Tài liệu</h2></div>
+          <div class="doc-tools">
+            <div class="doc-search"><span>⌕</span><input id="doc-search" type="search" placeholder="Tìm tên văn bản..." aria-label="Tìm văn bản"></div>
+            <select id="doc-type-filter" aria-label="Lọc theo loại văn bản"><option value="">Tất cả loại</option></select>
+            <select id="doc-month-filter" aria-label="Lọc theo tháng ban hành"><option value="">Tất cả tháng</option></select>
+            <select id="doc-year-filter" aria-label="Lọc theo năm ban hành"><option value="">Tất cả năm</option></select>
+          </div>
+        </div>
+        <div class="document-card">
+          <div class="document-table-head"><span>Tên văn bản / tài liệu</span><span>Loại</span><span>Ngày ban hành</span><span></span></div>
+          <div id="documents-list"><div class="loading-line"></div><div class="loading-line"></div></div>
+        </div>
+        <div id="documents-pagination" class="documents-pagination" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section people-section" id="nhan-su">
+      <div class="container">
+        <div class="section-head centered"><div><span class="kicker">Đội ngũ cán bộ</span><h2>Nhân sự – Liên hệ</h2><p>Cơ quan Ủy ban MTTQ Việt Nam xã Nhơn Ái</p></div></div>
+        <div id="people-grid" class="people-grid"><div class="loading-card"></div><div class="loading-card"></div><div class="loading-card"></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand"><img src="/assets/logo-mttq.png" alt="" width="66"><div><strong>MẶT TRẬN SỐ NHƠN ÁI</strong><span>Kết nối cộng đồng – Đồng hành cùng Nhân dân</span></div></div>
+      <div><h3>Trang Fanpage chính thức</h3><p id="footer-fanpage-note">Theo dõi các hoạt động và thông tin mới nhất của Mặt trận xã Nhơn Ái.</p><div class="footer-link-row"><a id="footer-fanpage-link" class="footer-map-link" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">f</span> Truy cập Fanpage <b aria-hidden="true">↗</b></a><a id="footer-map-link" class="footer-map-link" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">⌖</span> Xem vị trí trên Google Maps <b aria-hidden="true">↗</b></a></div></div>
+      <div><h3>Truy cập nhanh</h3><a href="#thong-tin">Tin hoạt động</a><a href="#lich-hoat-dong">Lịch công tác</a><a href="#van-ban">Văn bản – tài liệu</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Ủy ban MTTQ Việt Nam xã Nhơn Ái.</span><button type="button" data-login-trigger><span data-login-label>Đăng nhập quản trị</span></button></div>
+  </footer>
+
+  <dialog id="post-dialog" class="post-dialog"><button class="dialog-close" aria-label="Đóng">×</button><article id="post-detail"></article></dialog>
+  <dialog id="image-viewer" class="image-viewer">
+    <button class="image-viewer-close" type="button" aria-label="Đóng ảnh">×</button>
+    <button class="image-viewer-nav image-viewer-prev" type="button" aria-label="Ảnh trước">‹</button>
+    <figure><img id="image-viewer-photo" src="" alt="Ảnh bài viết"><figcaption id="image-viewer-count"></figcaption></figure>
+    <button class="image-viewer-nav image-viewer-next" type="button" aria-label="Ảnh tiếp theo">›</button>
+  </dialog>
+  <dialog id="events-dialog" class="events-dialog">
+    <button class="events-dialog-close" type="button" aria-label="Đóng">×</button>
+    <div class="events-dialog-head">
+      <span class="kicker">Kế hoạch công tác</span>
+      <h2>Toàn bộ lịch làm việc</h2>
+      <p>Danh sách lịch làm việc theo từng khoảng thời gian.</p>
+    </div>
+    <div id="all-events-list" class="all-events-list"></div>
+  </dialog>
+  <dialog id="all-posts-dialog" class="all-posts-dialog">
+    <button class="all-posts-dialog-close" type="button" aria-label="Đóng">×</button>
+    <div class="all-posts-dialog-head">
+      <span class="kicker">Tin tức & sự kiện</span>
+      <h2>Tất cả bài viết</h2>
+      <p>Xem và tìm kiếm toàn bộ thông tin đã được đăng tải.</p>
+    </div>
+    <div class="all-posts-content">
+      <div class="all-posts-tools">
+        <div class="doc-search"><span>⌕</span><input id="all-posts-search" type="search" placeholder="Tìm tiêu đề bài viết..." aria-label="Tìm bài viết"></div>
+        <select id="all-posts-category" aria-label="Lọc theo chuyên mục"><option value="">Tất cả chuyên mục</option></select>
+      </div>
+      <div id="all-posts-grid" class="all-posts-grid" aria-live="polite"></div>
+      <div id="all-posts-pagination" class="documents-pagination" aria-live="polite"></div>
+    </div>
+  </dialog>
+  <dialog id="login-dialog" class="login-dialog">
+    <button class="login-dialog-close" type="button" aria-label="Đóng">×</button>
+    <div class="login-dialog-brand">
+      <img src="/assets/logo-mttq.png" alt="Biểu trưng MTTQ Việt Nam">
+      <span>ỦY BAN MTTQ VIỆT NAM XÃ NHƠN ÁI</span>
+      <strong>MẶT TRẬN SỐ<br>NHƠN ÁI</strong>
+      <em>Kết nối cộng đồng – Đồng hành cùng Nhân dân</em>
+    </div>
+    <form id="portal-login-form" class="portal-login-form">
+      <span class="kicker">Khu vực dành cho cán bộ</span>
+      <h2>Đăng nhập quản trị</h2>
+      <p>Đăng nhập để đăng bài, cập nhật tài liệu, lịch làm việc và nhân sự.</p>
+      <label>Tên đăng nhập<input name="username" autocomplete="username" placeholder="Nhập tên đăng nhập" required></label>
+      <label>Mật khẩu<div class="portal-password"><input name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" data-portal-toggle-password aria-label="Hiện mật khẩu">◉</button></div></label>
+      <div id="portal-login-error" class="portal-login-error" role="alert"></div>
+      <button class="btn btn-primary portal-submit" type="submit">Đăng nhập <span>→</span></button>
+      <small>Tài khoản được cấp bởi quản trị viên Mặt trận số.</small>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <span aria-hidden="true">↑</span><b>Lên đầu trang</b>
+  </button>
+  <script src="/assets/site.js?v=20260923-2" defer></script>
+</body>
+</html>

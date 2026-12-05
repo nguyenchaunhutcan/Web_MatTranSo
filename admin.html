@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Quản trị · Mặt trận số Nhơn Ái</title>
+  <link rel="icon" href="/assets/logo-mttq.png" type="image/png"><link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <section id="login-screen" class="login-screen">
+    <div class="login-brand"><img src="/assets/logo-mttq.png" alt="Biểu trưng MTTQ Việt Nam"><span>ỦY BAN MTTQ VIỆT NAM XÃ NHƠN ÁI</span><h1>Mặt trận số<br>Nhơn Ái</h1><p>Kết nối cộng đồng – Đồng hành cùng Nhân dân</p></div>
+    <div class="login-panel">
+      <form id="login-form" class="login-card">
+        <div class="mobile-login-logo"><img src="/assets/logo-mttq.png" alt=""><strong>MẶT TRẬN SỐ NHƠN ÁI</strong></div>
+        <span class="eyebrow">Khu vực dành cho cán bộ</span><h2>Đăng nhập quản trị</h2><p>Sử dụng tài khoản được cấp để cập nhật thông tin.</p>
+        <label>Tên đăng nhập<input name="username" autocomplete="username" placeholder="Nhập tên đăng nhập" required></label>
+        <label>Mật khẩu<div class="password-field"><input name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required><button type="button" data-toggle-password aria-label="Hiện mật khẩu">◉</button></div></label>
+        <div id="login-error" class="form-error"></div>
+        <button class="primary wide" type="submit"><span>Đăng nhập</span><i>→</i></button>
+        <a class="back-home" href="/">← Trở về trang chủ</a>
+      </form>
+    </div>
+  </section>
+
+  <div id="admin-app" class="admin-app" hidden>
+    <aside class="sidebar">
+      <a class="side-brand" href="/"><img src="/assets/logo-mttq.png" alt=""><span><small>QUẢN TRỊ</small><strong>MẶT TRẬN SỐ<br>NHƠN ÁI</strong></span></a>
+      <nav id="side-nav">
+        <span class="nav-label">Tổng quan</span>
+        <button class="active" data-view="dashboard"><i>⌂</i><span>Trang tổng quan</span></button>
+        <span class="nav-label">Nội dung</span>
+        <button data-view="posts"><i>▤</i><span>Quản lý bài viết</span></button>
+        <button data-view="documents"><i>▧</i><span>Văn bản – Tài liệu</span></button>
+        <button data-view="events"><i>□</i><span>Lịch làm việc</span></button>
+        <button data-view="staff"><i>♙</i><span>Quản lý nhân sự</span></button>
+        <span class="nav-label admin-only">Hệ thống</span>
+        <button class="admin-only" data-view="users"><i>⚿</i><span>Tài khoản</span></button>
+        <button class="admin-only" data-view="settings"><i>⚙</i><span>Cài đặt</span></button>
+      </nav>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header"><button class="mobile-menu" aria-label="Mở menu">☰</button><div><small id="header-breadcrumb">TỔNG QUAN</small><strong id="header-title">Trang tổng quan</strong></div><div class="header-actions"><a href="/" target="_blank">◉ <span>Xem trang web</span></a><button id="user-menu"><span class="user-avatar">QT</span><span class="user-copy"><b id="user-name">Quản trị viên</b><small id="user-role">Quản trị viên</small></span></button><button id="logout-btn" title="Đăng xuất">↪</button></div></header>
+      <main class="content">
+        <section id="view-dashboard" class="view active">
+          <div class="stats-grid">
+            <article><span class="stat-icon red">▤</span><div><small>BÀI VIẾT</small><strong id="stat-posts">—</strong></div><button data-go="posts">→</button></article>
+            <article><span class="stat-icon gold">▧</span><div><small>TÀI LIỆU</small><strong id="stat-documents">—</strong></div><button data-go="documents">→</button></article>
+            <article><span class="stat-icon blue">□</span><div><small>LỊCH LÀM VIỆC</small><strong id="stat-events">—</strong></div><button data-go="events">→</button></article>
+            <article><span class="stat-icon green">♙</span><div><small>NHÂN SỰ</small><strong id="stat-staff">—</strong></div><button data-go="staff">→</button></article>
+          </div>
+          <div class="dashboard-grid">
+            <section class="panel"><div class="panel-head"><div><h2>Bài viết gần đây</h2><p>Những nội dung mới được cập nhật</p></div><button class="link-btn" data-go="posts">Xem tất cả →</button></div><div id="recent-posts"></div></section>
+            <section class="panel quick-actions"><div class="panel-head"><div><h2>Thao tác nhanh</h2><p>Cập nhật nội dung dễ dàng</p></div></div><button data-go="post-editor"><i class="red">＋</i><span><b>Đăng bài mới</b><small>Chia sẻ tin tức, hoạt động</small></span><strong>›</strong></button><button data-go="documents"><i class="gold">▧</i><span><b>Thêm tài liệu</b><small>Tải văn bản, kế hoạch</small></span><strong>›</strong></button><button class="admin-only" data-go="events"><i class="blue">□</i><span><b>Thêm lịch làm việc</b><small>Chọn khoảng ngày và tệp PDF</small></span><strong>›</strong></button></section>
+          </div>
+        </section>
+
+        <section id="view-post-editor" class="view">
+          <div class="page-title"><div><span class="eyebrow">NỘI DUNG</span><h1 id="post-form-title">Đăng bài mới</h1><p>Nhập nội dung như khi soạn thảo trên Word hoặc Facebook.</p></div><button class="secondary" data-go="posts">← Danh sách bài viết</button></div>
+          <form id="post-form" class="editor-layout">
+            <input name="id" type="hidden"><div class="panel editor-main">
+              <label class="field">Tiêu đề bài viết <b>*</b><input name="title" placeholder="Nhập tiêu đề bài viết..." required maxlength="300"></label>
+              <label class="field">Mô tả ngắn <textarea name="excerpt" rows="3" placeholder="Tóm tắt nội dung để hiển thị ngoài trang chủ..."></textarea></label>
+              <div class="field"><span>Nội dung bài viết <b>*</b></span><div class="editor-toolbar" role="toolbar"><button type="button" data-cmd="bold" title="In đậm"><b>B</b></button><button type="button" data-cmd="italic" title="In nghiêng"><i>I</i></button><button type="button" data-cmd="underline" title="Gạch chân"><u>U</u></button><span></span><button type="button" data-cmd="formatBlock" data-value="h2">H2</button><button type="button" data-cmd="insertUnorderedList">☷</button><button type="button" data-cmd="justifyLeft">≡</button><button type="button" data-cmd="justifyCenter">≡</button><button type="button" data-cmd="justifyRight">≡</button><button type="button" data-link>🔗</button></div><div id="post-content" class="rich-editor" contenteditable="true" data-placeholder="Nhập hoặc dán nội dung bài viết vào đây..."></div></div>
+              <label class="field">Link bài viết <small>(nếu có)</small><input name="external_link" type="url" placeholder="https://facebook.com/..."></label>
+            </div>
+            <aside class="editor-side">
+              <div class="panel"><h3 id="publish-panel-title">Đăng bài</h3><label class="field">Chuyên mục<select name="category"><option>Hoạt động</option><option>Tuyên truyền</option><option>An sinh xã hội</option><option>Thông báo</option><option>Khác</option></select></label><label class="field">Trạng thái<select name="status"><option value="published">Đăng công khai</option><option value="draft">Lưu bản nháp</option></select></label><div class="publish-actions"><button class="secondary" type="button" data-save-draft>Lưu nháp</button><button id="post-submit-button" class="primary" type="submit">Đăng bài</button></div></div>
+              <div class="panel"><h3>Ảnh đại diện</h3><input id="cover-input" type="file" accept="image/*" hidden><button class="upload-box" type="button" data-pick-cover><span id="cover-preview">▧</span><b>＋ Thêm ảnh</b><small>JPG, PNG, WEBP · tối đa 25MB</small></button><input name="cover_image" type="hidden"></div>
+              <div class="panel"><h3>Ảnh trong bài</h3><input id="gallery-input" type="file" accept="image/*" multiple hidden><button class="secondary wide" type="button" data-pick-gallery>＋ Chọn nhiều ảnh</button><div id="gallery-preview" class="gallery-preview"></div></div>
+            </aside>
+          </form>
+        </section>
+
+        <section id="view-posts" class="view"><div class="page-title"><div><span class="eyebrow">NỘI DUNG</span><h1>Quản lý bài viết</h1><p>Sửa, xóa hoặc cập nhật trạng thái bài viết.</p></div><button class="primary" data-go="post-editor">＋ Đăng bài mới</button></div><div class="panel list-panel"><div class="list-tools"><div class="search">⌕ <input data-search-table="posts-table" placeholder="Tìm bài viết..."></div></div><div class="table-wrap"><table><thead><tr><th>Bài viết</th><th>Chuyên mục</th><th>Ngày đăng</th><th>Trạng thái</th><th></th></tr></thead><tbody id="posts-table"></tbody></table></div></div></section>
+        <section id="view-documents" class="view"><div class="page-title"><div><span class="eyebrow">THƯ VIỆN</span><h1>Văn bản – Tài liệu</h1><p>Đăng và quản lý tệp PDF, Word, Excel, PowerPoint.</p></div><button class="primary" data-open-form="document">＋ Thêm tài liệu</button></div><div class="panel list-panel"><div class="table-wrap"><table><thead><tr><th>Tên tài liệu</th><th>Loại</th><th>Ngày ban hành</th><th></th></tr></thead><tbody id="documents-table"></tbody></table></div></div></section>
+        <section id="view-events" class="view"><div class="page-title"><div><span class="eyebrow">KẾ HOẠCH</span><h1>Lịch làm việc</h1><p>Lịch làm việc của Ban Thường trực Ủy ban MTTQ Việt Nam xã Nhơn Ái.</p></div><button class="primary admin-only" data-open-form="event">＋ Thêm lịch làm việc</button></div><div id="events-admin-list" class="event-admin-grid"></div></section>
+        <section id="view-staff" class="view"><div class="page-title"><div><span class="eyebrow">TỔ CHỨC</span><h1>Quản lý nhân sự</h1><p>Cập nhật thông tin và liên hệ của cán bộ.</p></div><button class="primary admin-only" data-open-form="staff">＋ Thêm cán bộ</button></div><div id="staff-admin-grid" class="staff-admin-grid"></div></section>
+        <section id="view-users" class="view"><div class="page-title"><div><span class="eyebrow">HỆ THỐNG</span><h1>Quản lý tài khoản</h1><p>Phân quyền quản trị viên và biên tập viên.</p></div><button class="primary" data-open-form="user">＋ Thêm tài khoản</button></div><div class="panel list-panel"><div class="table-wrap"><table><thead><tr><th>Tài khoản</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr></thead><tbody id="users-table"></tbody></table></div></div></section>
+        <section id="view-settings" class="view"><div class="page-title"><div><span class="eyebrow">HỆ THỐNG</span><h1>Cài đặt website</h1><p>Cập nhật liên kết phản ánh, Fanpage chính thức và Google Maps.</p></div></div><form id="settings-form" class="panel settings-form"><label class="field">Link Google Form ý kiến – phản ánh<input name="feedback_url" type="url" placeholder="https://forms.google.com/..."></label><label class="field">Link Trang Fanpage chính thức<input name="fanpage_url" type="url" placeholder="https://www.facebook.com/..."><small>Mở Fanpage trên Facebook, chọn Chia sẻ → Sao chép liên kết rồi dán vào đây.</small></label><label class="field">Link Google Maps<input name="google_maps_url" type="url" placeholder="https://maps.google.com/..."><small>Mở vị trí trên Google Maps, chọn Chia sẻ → Sao chép đường liên kết rồi dán vào đây.</small></label><button class="primary" type="submit">Lưu cài đặt</button></form></section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="form-dialog" class="form-dialog"><button class="dialog-x" type="button">×</button><form id="resource-form"><input name="id" type="hidden"><input name="type" type="hidden"><div id="resource-form-fields"></div><div class="dialog-actions"><button class="secondary" type="button" data-close-dialog>Hủy</button><button class="primary" type="submit">Lưu thông tin</button></div></form></dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog"><div class="confirm-icon">!</div><h2>Xác nhận xóa?</h2><p>Dữ liệu sẽ bị xóa khỏi website và không thể hoàn tác.</p><div><button class="secondary" data-confirm-no>Hủy</button><button class="danger" data-confirm-yes>Xóa dữ liệu</button></div></dialog>
+  <div id="admin-toast" class="toast" role="status"></div><div id="loading-overlay" class="loading-overlay" hidden><span></span><b>Đang xử lý...</b></div>
+  <script src="/assets/admin.js?v=20260923-1" defer></script>
+</body>
+</html>
